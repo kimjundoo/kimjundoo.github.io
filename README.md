@@ -1,0 +1,75 @@
+# 김앤리사과 홈페이지 리뉴얼 (kimandlee.com)
+
+포천 신북면 '김앤리사과' 공식 홈페이지 리뉴얼용 **순수 정적 웹사이트**입니다.
+빌드 도구 없이 `index.html` · `styles.css` · `script.js` · `assets/` 만으로 동작하므로
+아이비로호스팅 FTP에 그대로 올리거나 GitHub Pages에 연결해 바로 사용할 수 있습니다.
+
+## 폴더 구성
+
+```
+kimandlee-renewal/
+├── index.html      # 전체 페이지 (시맨틱 마크업, JSON-LD LocalBusiness 포함)
+├── styles.css      # 디자인 시스템 · 반응형 · 모바일 드로어 메뉴 · 스크롤 리빌
+├── script.js       # 헤더 스크롤 상태 · 모바일 메뉴 · 활성 메뉴 · 계좌 복사 · 연도
+├── assets/         # 실제 농장·상품 사진 10장 (외부 핫링크 없음, 로컬 저장)
+└── README.md
+```
+
+### 사용한 이미지 출처
+
+| 파일 | 출처 |
+| --- | --- |
+| `hero-orchard.jpg`, `story-orchard.jpg`, `blossom.jpg`, `apples-closeup.jpg`, `apples-branch.jpg`, `farm-landscape.jpg` | 구글 드라이브 `이기순 소책자.pptx` 내 실제 과수원·사과 사진 (날짜 스탬프 부분 크롭) |
+| `product-busa-5kg.jpg`, `product-busa-10kg.jpg` | 네이버 스마트스토어 김앤리사과 상품 이미지 |
+| `product-juice.jpg`, `product-juice-pouch.jpg` | 네이버 스마트스토어 사과즙 상품 이미지 |
+
+원본 파일(다운로드본)은 `work/kimandlee-renewal-reference/`와 `downloads/drive-kimandlee/`에 보관되어 있습니다.
+(`reference` 폴더는 배포 대상이 아닙니다.)
+
+### 웹폰트
+
+- **Pretendard Variable** — jsDelivr CDN (`pretendardvariable-dynamic-subset.min.css`)
+- **Noto Serif KR** — Google Fonts CDN (400/500/600/700)
+- 오프라인에서 열어도 시스템 폰트로 자연스럽게 대체됩니다.
+
+## 배포 방법
+
+### 1) 아이비로호스팅 FTP (기존 kimandlee.com)
+
+1. FTP 클라이언트(FileZilla 등)로 아이비로호스팅 계정에 접속합니다.
+2. 현재 `kimandlee.com` 루트(기본 `index.html`/iframe이 있는 위치)를 백업합니다.
+3. `work/kimandlee-renewal/` 안의 **`index.html`, `styles.css`, `script.js`, `assets/`** 를 웹 루트에 업로드합니다.
+4. 브라우저에서 `https://kimandlee.com` 접속 후 캐시를 지우고 확인합니다.
+   - `README.md`는 업로드하지 않아도 됩니다.
+
+### 2) GitHub Pages
+
+1. 새 저장소(예: `kimandlee-homepage`)를 만들고 `work/kimandlee-renewal/` 내용을 push합니다.
+2. 저장소 **Settings → Pages → Build and deployment → Deploy from a branch**에서 `main` / `/ (root)` 선택.
+3. 발급되는 `https://<계정>.github.io/<저장소>/` 주소에서 확인하고, 필요하면 kimandlee.com 도메인을 연결합니다.
+   (도메인 연결 시 루트에 `CNAME` 파일 `kimandlee.com` 추가)
+
+## 반영한 실제 정보 (2026-12-21 확인)
+
+- 상호 **김앤리사과** · 대표 **이기순** · 사업자등록번호 **655-96-00157**
+- 주소 **경기도 포천시 신북면 계류리 144-1**
+- 전화·문자 **010-9497-2469** (2023 사과즙 안내문·스마트스토어 상품 상세·11번가 A/S 안내 기준. 옛 현판의 011-9497-2469는 사용하지 않음)
+- 이메일 **apple@kimandlee.com**
+- 입금 계좌 **농협 0119497246919 (예금자 이기순)** — 2023 사과즙 안내문·스토어 상품 상세 공개 정보
+- 스마트스토어: `https://smartstore.naver.com/kimandlee`
+  - 부사 5kg `13934389906` — 28,000원 (배송비 5,000원)
+  - 부사 10kg `13932135957` — 54,000원 (배송비 5,000원)
+  - 사과즙 120ml×50봉 `372963180` — 35,500원 (무료배송, 10개 이상 10% 할인)
+  - 스토어의 '최대할인가'(멤버십·쿠폰 적용가)는 표시하지 않고 판매가만 사용
+- 11번가: 부사 5kg `9811669328` 31,000원 / 부사 10kg `9814117869` 54,000원 (각 배송비 5,000원)
+  - 스마트스토어와 11번가 5kg 가격이 달라(28,000원 vs 31,000원) 두 채널의 판매가를 각각 표기함
+- 제조·인증: 스마트스토어 상품 정보의 GAP 인증, HACCP 인증번호 2016-274, 유기농업 기능사, 당도 15 브릭스 이상, 11월 중순 수확(만생종)
+- 사과즙: 포천사과연구회 회원 공장 '애플빌'(HACCP) 저온살균, 100% 사과즙, 250g≈120ml, 1봉 66kcal
+
+## 업로드 전 진두님/대표님께 확인하면 좋은 항목
+
+1. **'착색제 없이' 문구** — 요청서에 포함된 표현이며, 드라이브 자료에서 직접 확인된 것은 '제초제 미사용 · 수확 30일 전 농약 중단'입니다. 실제 재배 방식과 맞는지 확인 후 필요하면 문구를 조정하세요.
+2. **면적·수목 수** — 7,490㎡는 기존 정리 자료 기준, 360여 그루는 소책자 기준입니다. 최신 실측이 다르면 수정하세요.
+3. **홍로** — 현재 스토어에 없어 가격 없이 '추석 시즌 문의'로만 안내했습니다. 시즌 가격·오픈 시점이 정해지면 상품 카드로 바꿀 수 있습니다.
+4. **전화번호** — 사업용 번호가 010-9497-2469가 맞는지 최종 확인(진두님 개인 번호 010-5279-2469와 별개).
+5. **HACCP 인증번호 2016-274 / 11번가·스토어의 GAP 인증번호** — 스토어 등록 정보 기준입니다. 최신 인증서와 대조해 주세요.
