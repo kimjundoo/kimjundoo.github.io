@@ -26,18 +26,52 @@
   var menuToggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('primary-nav');
   var backdrop = document.querySelector('.nav-backdrop');
+  var headerEl = document.querySelector('.site-header');
+  var mainEl = document.getElementById('main');
+  var footerEl = document.querySelector('.site-footer');
 
-  var setMenuOpen = function (open) {
+  var isMenuOpen = function () {
+    return document.body.classList.contains('nav-open');
+  };
+
+  // 메뉴가 열려 있는 동안 뒤쪽 본문·바닥글은 포커스와 읽기 대상에서 뺀다
+  var setBackgroundInert = function (inert) {
+    [mainEl, footerEl].forEach(function (el) {
+      if (el) el.inert = inert;
+    });
+  };
+
+  var getMenuFocusables = function () {
+    if (!headerEl) return [];
+    return Array.prototype.slice
+      .call(headerEl.querySelectorAll('a[href], button:not([disabled])'))
+      .filter(function (el) {
+        var style = window.getComputedStyle(el);
+        return style.visibility !== 'hidden' && style.display !== 'none';
+      });
+  };
+
+  var setMenuOpen = function (open, moveFocus) {
     if (!menuToggle || !nav) return;
     document.body.classList.toggle('nav-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     if (backdrop) backdrop.hidden = !open;
+    setBackgroundInert(open);
+
+    if (open && moveFocus) {
+      var firstLink = nav.querySelector('a[href]');
+      if (firstLink) {
+        window.setTimeout(function () {
+          firstLink.focus();
+        }, 30);
+      }
+    }
   };
 
   if (menuToggle && nav) {
     menuToggle.addEventListener('click', function () {
-      setMenuOpen(!document.body.classList.contains('nav-open'));
+      setMenuOpen(!isMenuOpen(), true);
     });
 
     if (backdrop) {
@@ -49,13 +83,44 @@
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         setMenuOpen(false);
+        var href = link.getAttribute('href') || '';
+        if (href.charAt(0) === '#' && href.length > 1) {
+          var target = document.getElementById(href.slice(1));
+          if (target) {
+            window.setTimeout(function () {
+              target.focus({ preventScroll: true });
+            }, 80);
+          }
+        }
       });
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && document.body.classList.contains('nav-open')) {
+      if (!isMenuOpen()) return;
+
+      if (event.key === 'Escape') {
         setMenuOpen(false);
         menuToggle.focus();
+        return;
+      }
+
+      // 메뉴 안에서만 Tab 키가 돌도록 포커스를 가둔다
+      if (event.key === 'Tab') {
+        var focusables = getMenuFocusables();
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        var active = document.activeElement;
+        if (event.shiftKey && active === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        } else if (!headerEl || !headerEl.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
 
@@ -102,7 +167,13 @@
         if (entry.isIntersecting) {
           var id = '#' + entry.target.id;
           navLinks.forEach(function (link) {
-            link.classList.toggle('is-active', link.getAttribute('href') === id);
+            var active = link.getAttribute('href') === id;
+            link.classList.toggle('is-active', active);
+            if (active) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
           });
         }
       });
@@ -121,10 +192,13 @@
     copyBtn.addEventListener('click', function () {
       var value = copyBtn.getAttribute('data-copy-account') || '';
       var original = copyBtn.textContent;
+      var statusEl = document.getElementById('copy-status');
       var done = function () {
         copyBtn.textContent = '복사되었습니다';
+        if (statusEl) statusEl.textContent = '계좌번호가 복사되었습니다.';
         window.setTimeout(function () {
           copyBtn.textContent = original;
+          if (statusEl) statusEl.textContent = '';
         }, 1800);
       };
 
@@ -154,6 +228,16 @@
     }
     document.body.removeChild(ta);
   }
+
+  /* ------------------------------------------------------------------------
+     New-window links: tell screen readers
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+    var note = document.createElement('span');
+    note.className = 'sr-only';
+    note.textContent = ' (새 창에서 열림)';
+    link.appendChild(note);
+  });
 
   /* ------------------------------------------------------------------------
      Footer year

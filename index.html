@@ -24,9 +24,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- 웹폰트 CSS는 렌더링을 막지 않도록 비동기로 불러옵니다(로드 후 적용, JS가 없으면 noscript 폴백). -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  </noscript>
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/hero-orchard.avif" type="image/avif" fetchpriority="high">
 
   <script type="application/ld+json">
   {
@@ -119,10 +129,14 @@
   </header>
   <div class="nav-backdrop" hidden></div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <img class="hero__bg" src="assets/hero-orchard.jpg" alt="" aria-hidden="true" fetchpriority="high">
+    <section class="hero" id="hero" aria-labelledby="hero-title" tabindex="-1">
+      <picture class="hero__media">
+        <source type="image/avif" srcset="assets/hero-orchard.avif">
+        <source type="image/webp" srcset="assets/hero-orchard.webp">
+        <img class="hero__bg" src="assets/hero-orchard.jpg" alt="" aria-hidden="true" width="969" height="776" fetchpriority="high" decoding="async">
+      </picture>
       <div class="hero__overlay" aria-hidden="true"></div>
       <div class="container hero__inner">
         <p class="eyebrow eyebrow--light">Pocheon · Sinbuk · Since 2009</p>
@@ -170,7 +184,7 @@
     </section>
 
     <!-- PROMISE / QUOTE -->
-    <section class="section promise" id="promise" aria-labelledby="promise-title">
+    <section class="section promise" id="promise" aria-labelledby="promise-title" tabindex="-1">
       <div class="container split split--quote">
         <div class="promise__copy reveal">
           <p class="eyebrow">김앤리사과의 약속</p>
@@ -191,21 +205,33 @@
           </a>
         </div>
         <figure class="promise__visual reveal">
-          <img src="assets/blossom.jpg" alt="4월, 김앤리사과 과수원에 핀 하얀 사과꽃" loading="lazy" width="900" height="697">
+          <picture>
+            <source type="image/avif" srcset="assets/blossom.avif">
+            <source type="image/webp" srcset="assets/blossom.webp">
+            <img src="assets/blossom.jpg" alt="4월, 김앤리사과 과수원에 핀 하얀 사과꽃" loading="lazy" decoding="async" width="900" height="697">
+          </picture>
           <figcaption>4월의 사과꽃 · 포천 신북면 계류리</figcaption>
         </figure>
       </div>
     </section>
 
     <!-- STORY -->
-    <section class="section story" id="story" aria-labelledby="story-title">
+    <section class="section story" id="story" aria-labelledby="story-title" tabindex="-1">
       <div class="container split split--story">
         <div class="story__media reveal">
           <figure class="story__photo story__photo--main">
-            <img src="assets/story-orchard.jpg" alt="가을 햇살이 비치는 김앤리사과 과수원의 사과나무 두 줄기" loading="lazy" width="960" height="761">
+            <picture>
+              <source type="image/avif" srcset="assets/story-orchard.avif">
+              <source type="image/webp" srcset="assets/story-orchard.webp">
+              <img src="assets/story-orchard.jpg" alt="가을 햇살이 비치는 김앤리사과 과수원의 사과나무 두 줄기" loading="lazy" decoding="async" width="960" height="761">
+            </picture>
           </figure>
           <figure class="story__photo story__photo--small">
-            <img src="assets/apples-closeup.jpg" alt="나뭇가지에 빨갛게 익어가는 껍질째 먹는 사과" loading="lazy" width="670" height="500">
+            <picture>
+              <source type="image/avif" srcset="assets/apples-closeup.avif">
+              <source type="image/webp" srcset="assets/apples-closeup.webp">
+              <img src="assets/apples-closeup.jpg" alt="나뭇가지에 빨갛게 익어가는 껍질째 먹는 사과" loading="lazy" decoding="async" width="670" height="500">
+            </picture>
           </figure>
           <div class="story__badge" aria-hidden="true">
             <strong>2009</strong>
@@ -267,7 +293,7 @@
     </section>
 
     <!-- PRINCIPLES -->
-    <section class="section principles" id="principles" aria-labelledby="principles-title">
+    <section class="section principles" id="principles" aria-labelledby="principles-title" tabindex="-1">
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
@@ -323,7 +349,7 @@
     </section>
 
     <!-- PRODUCTS -->
-    <section class="section products" id="products" aria-labelledby="products-title">
+    <section class="section products" id="products" aria-labelledby="products-title" tabindex="-1">
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
@@ -339,7 +365,11 @@
         <div class="product-grid">
           <article class="product-card reveal">
             <div class="product-card__media">
-              <img src="assets/product-busa-5kg.jpg" alt="김앤리사과 부사 사과 5kg 상자에 담긴 껍질째 먹는 사과" loading="lazy" width="1024" height="768">
+              <picture>
+                <source type="image/avif" srcset="assets/product-busa-5kg.avif">
+                <source type="image/webp" srcset="assets/product-busa-5kg.webp">
+                <img src="assets/product-busa-5kg.jpg" alt="김앤리사과 부사 사과 5kg 상자에 담긴 껍질째 먹는 사과" loading="lazy" decoding="async" width="800" height="600">
+              </picture>
               <span class="product-card__badge">가정용 · 부사</span>
             </div>
             <div class="product-card__body">
@@ -366,7 +396,11 @@
 
           <article class="product-card reveal">
             <div class="product-card__media">
-              <img src="assets/product-busa-10kg.jpg" alt="김앤리사과 부사 사과 10kg 상자에 가지런히 담긴 사과" loading="lazy" width="1100" height="815">
+              <picture>
+                <source type="image/avif" srcset="assets/product-busa-10kg.avif">
+                <source type="image/webp" srcset="assets/product-busa-10kg.webp">
+                <img src="assets/product-busa-10kg.jpg" alt="김앤리사과 부사 사과 10kg 상자에 가지런히 담긴 사과" loading="lazy" decoding="async" width="800" height="593">
+              </picture>
               <span class="product-card__badge">대용량 · 선물용</span>
             </div>
             <div class="product-card__body">
@@ -393,7 +427,11 @@
 
           <article class="product-card reveal">
             <div class="product-card__media">
-              <img src="assets/product-juice.jpg" alt="애플빌 사과즙 120ml 50봉 포장 상자와 사과즙 파우치" loading="lazy" width="540" height="408">
+              <picture>
+                <source type="image/avif" srcset="assets/product-juice.avif">
+                <source type="image/webp" srcset="assets/product-juice.webp">
+                <img src="assets/product-juice.jpg" alt="애플빌 사과즙 120ml 50봉 포장 상자와 사과즙 파우치" loading="lazy" decoding="async" width="540" height="408">
+              </picture>
               <span class="product-card__badge">100% 사과즙 · HACCP</span>
             </div>
             <div class="product-card__body">
@@ -419,9 +457,13 @@
         </div>
 
         <!-- SEASONAL BUSA -->
-        <aside class="season-card reveal" aria-labelledby="busa-season-title">
+        <article class="season-card reveal" aria-labelledby="busa-season-title">
           <div class="season-card__media">
-            <img src="assets/apples-branch.jpg" alt="나뭇가지에 달린 빨간 사과" loading="lazy" width="511" height="380">
+            <picture>
+              <source type="image/avif" srcset="assets/apples-branch.avif">
+              <source type="image/webp" srcset="assets/apples-branch.webp">
+              <img src="assets/apples-branch.jpg" alt="나뭇가지에 달린 빨간 사과" loading="lazy" decoding="async" width="511" height="380">
+            </picture>
           </div>
           <div class="season-card__body">
             <p class="eyebrow">지금 제철 · 겨울 저장 사과</p>
@@ -437,7 +479,7 @@
               </a>
             </div>
           </div>
-        </aside>
+        </article>
 
         <p class="shipping-note reveal">
           <strong>배송 안내</strong>
@@ -447,15 +489,23 @@
     </section>
 
     <!-- JUICE -->
-    <section class="section juice" id="juice" aria-labelledby="juice-title">
+    <section class="section juice" id="juice" aria-labelledby="juice-title" tabindex="-1">
       <div class="container">
         <div class="split split--juice">
           <div class="juice__media reveal">
             <figure class="juice__photo juice__photo--main">
-              <img src="assets/product-juice.jpg" alt="애플빌 사과즙 120ml 50봉 상자와 빨간 사과 사진" loading="lazy" width="540" height="408">
+              <picture>
+                <source type="image/avif" srcset="assets/product-juice.avif">
+                <source type="image/webp" srcset="assets/product-juice.webp">
+                <img src="assets/product-juice.jpg" alt="애플빌 사과즙 120ml 50봉 상자와 빨간 사과 사진" loading="lazy" decoding="async" width="540" height="408">
+              </picture>
             </figure>
             <figure class="juice__photo juice__photo--small">
-              <img src="assets/product-juice-pouch.jpg" alt="애플빌 사과즙 120ml 낱봉 파우치" loading="lazy" width="540" height="418">
+              <picture>
+                <source type="image/avif" srcset="assets/product-juice-pouch.avif">
+                <source type="image/webp" srcset="assets/product-juice-pouch.webp">
+                <img src="assets/product-juice-pouch.jpg" alt="애플빌 사과즙 120ml 낱봉 파우치" loading="lazy" decoding="async" width="540" height="418">
+              </picture>
             </figure>
             <div class="juice__stamp" aria-hidden="true">
               <strong>120<small>ml</small></strong>
@@ -537,7 +587,7 @@
     </section>
 
     <!-- VISIT -->
-    <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <section class="section visit" id="visit" aria-labelledby="visit-title" tabindex="-1">
       <div class="container">
         <div class="split split--visit">
           <div class="visit__copy reveal">
@@ -576,6 +626,7 @@
                   <span>입금 계좌</span>
                   <strong>농협 0119497246919 (예금주 이기순)</strong>
                   <button class="copy-btn" type="button" data-copy-account="0119497246919">계좌번호 복사</button>
+                  <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
                 </div>
               </li>
             </ul>
@@ -594,7 +645,11 @@
 
           <div class="visit__visual reveal">
             <figure class="visit__photo">
-              <img src="assets/farm-landscape.jpg" alt="푸른 산을 등지고 사과나무가 줄지어 있는 김앤리사과 과수원 전경" loading="lazy" width="765" height="581">
+              <picture>
+                <source type="image/avif" srcset="assets/farm-landscape.avif">
+                <source type="image/webp" srcset="assets/farm-landscape.webp">
+                <img src="assets/farm-landscape.jpg" alt="푸른 산을 등지고 사과나무가 줄지어 있는 김앤리사과 과수원 전경" loading="lazy" decoding="async" width="765" height="581">
+              </picture>
               <figcaption>포천 신북면 계류리 · 김앤리사과 과수원</figcaption>
             </figure>
           </div>
@@ -663,6 +718,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
