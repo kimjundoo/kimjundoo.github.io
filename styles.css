@@ -1426,6 +1426,150 @@ section:focus {
 }
 
 /* --------------------------------------------------------------------------
+   Places (포천 가볼 만한 곳)
+   -------------------------------------------------------------------------- */
+
+.places {
+  background: var(--ivory);
+}
+
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.places-grid > li {
+  display: flex;
+}
+
+.place-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 28px 26px 26px;
+  background: var(--white);
+  border: 1px solid rgba(30, 58, 47, 0.13);
+  border-radius: 20px;
+  box-shadow: 0 16px 32px -28px rgba(30, 58, 47, 0.4);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pine);
+  box-shadow: 0 20px 38px -26px rgba(30, 58, 47, 0.45);
+}
+
+.place-card__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.place-card__num {
+  color: var(--apple);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.place-card__tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(30, 58, 47, 0.07);
+  color: var(--pine);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.place-card__name {
+  margin-bottom: 6px;
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.place-card__drive {
+  margin-bottom: 14px;
+  color: var(--apple-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.place-card__desc {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.78;
+}
+
+.place-card__meta {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.place-card__meta > div {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.place-card__meta dt {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.75;
+}
+
+.place-card__meta dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.place-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.place-card__actions .btn {
+  gap: 6px;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+}
+
+.place-card__actions .icon {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.places__note {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
    Visit
    -------------------------------------------------------------------------- */
 
@@ -1684,7 +1828,20 @@ section:focus {
 
 .js .product-card:nth-child(3).reveal,
 .js .quality-item:nth-child(3).reveal,
-.js .principle-card:nth-child(3).reveal {
+.js .principle-card:nth-child(3).reveal,
+.js .places-grid > li:nth-child(3) .reveal {
+  transition-delay: 0.14s;
+}
+
+.js .places-grid > li:nth-child(2) .reveal {
+  transition-delay: 0.07s;
+}
+
+.js .places-grid > li:nth-child(5) .reveal {
+  transition-delay: 0.07s;
+}
+
+.js .places-grid > li:nth-child(6) .reveal {
   transition-delay: 0.14s;
 }
 
@@ -1725,6 +1882,10 @@ section:focus {
   }
 
   .quality-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .places-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -2173,6 +2334,22 @@ section:focus {
 
   .quality-item {
     padding: 20px 20px;
+  }
+
+  .places-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .place-card {
+    padding: 24px 22px 22px;
+  }
+
+  .place-card__actions .btn {
+    flex: 1 1 auto;
+    min-height: 46px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
   }
 
   .visit__photo img {
