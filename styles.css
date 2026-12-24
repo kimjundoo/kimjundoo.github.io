@@ -1451,8 +1451,31 @@ section:focus {
   background: var(--white);
   border: 1px solid rgba(30, 58, 47, 0.13);
   border-radius: 20px;
+  overflow: hidden;
   box-shadow: 0 16px 32px -28px rgba(30, 58, 47, 0.4);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.place-card__media {
+  margin: -28px -26px 22px;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--ivory-deep);
+}
+
+.place-card__media picture,
+.place-card__media img {
+  width: 100%;
+  height: 100%;
+}
+
+.place-card__media img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.place-card:hover .place-card__media img {
+  transform: scale(1.03);
 }
 
 .place-card:hover {
@@ -1560,6 +1583,29 @@ section:focus {
 .place-card__actions .icon {
   width: 1.05em;
   height: 1.05em;
+}
+
+.place-card__credit {
+  margin: 12px 0 -8px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.place-card__credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(95, 107, 99, 0.5);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.place-card__credit a:hover {
+  color: var(--pine);
 }
 
 .places__note {
@@ -2343,6 +2389,10 @@ section:focus {
 
   .place-card {
     padding: 24px 22px 22px;
+  }
+
+  .place-card__media {
+    margin: -24px -22px 18px;
   }
 
   .place-card__actions .btn {

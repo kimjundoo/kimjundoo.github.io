@@ -22,6 +22,14 @@ kimandlee-renewal/
 | `hero-orchard.jpg`, `story-orchard.jpg`, `blossom.jpg`, `apples-closeup.jpg`, `apples-branch.jpg`, `farm-landscape.jpg` | 구글 드라이브 `이기순 소책자.pptx` 내 실제 과수원·사과 사진 (날짜 스탬프 부분 크롭) |
 | `product-busa-5kg.jpg`, `product-busa-10kg.jpg` | 네이버 스마트스토어 김앤리사과 상품 이미지 |
 | `product-juice.jpg`, `product-juice-pouch.jpg` | 네이버 스마트스토어 사과즙 상품 이미지 |
+| `places/herb-island.jpg` | Wikimedia Commons `Korea-Pocheon-Herb Island-Sunflower an others-01.jpg` — Jinho Jung, CC BY-SA 2.0 |
+| `places/art-valley.jpg` | Wikimedia Commons `Art Valley In Korea (65750913).jpeg` — Sakku Cat, CC BY 3.0 |
+| `places/sinbuk-oncheon.jpg` | 한국관광공사 대한민국 구석구석 `신북온천리조트` 대표 사진 — 공공누리 제1유형(출처표시) |
+| `places/sanjeong-lake.jpg` | 한국관광공사 대한민국 구석구석 `포천 산정호수` 대표 사진 — 공공누리 제1유형(출처표시) |
+| `places/hantan-skybridge.jpg` | 한국관광공사 대한민국 구석구석 `포천 한탄강 하늘다리` 대표 사진 — 공공누리 제1유형(출처표시) |
+| `places/arboretum.jpg` | Wikimedia Commons `국립수목원 전나무숲 01` — Pulpitara, CC BY-SA 3.0 |
+
+장소 사진은 모두 `assets/places/`에 로컬 저장(외부 핫링크 없음)했고, 원본 800×533으로 자른 뒤 AVIF·WebP·JPG로 내보냈습니다.
 
 원본 파일(다운로드본)은 `work/kimandlee-renewal-reference/`와 `downloads/drive-kimandlee/`에 보관되어 있습니다.
 (`reference` 폴더는 배포 대상이 아닙니다.)
