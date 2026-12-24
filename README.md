@@ -11,7 +11,9 @@ kimandlee-renewal/
 ├── index.html      # 전체 페이지 (시맨틱 마크업, JSON-LD LocalBusiness 포함)
 ├── styles.css      # 디자인 시스템 · 반응형 · 모바일 드로어 메뉴 · 스크롤 리빌
 ├── script.js       # 헤더 스크롤 상태 · 모바일 메뉴 · 활성 메뉴 · 계좌 복사 · 연도
-├── assets/         # 실제 농장·상품 사진 10장 (외부 핫링크 없음, 로컬 저장)
+├── assets/         # 실제 농장·상품 사진 10장, 주변 볼거리 사진 6장, 자체 호스팅 글꼴
+│   ├── places/     # 포천 가볼 만한 곳 사진 6장 (출처·라이선스는 index.html 카드에 표기)
+│   └── fonts/      # OFL 라이선스 글꼴 서브셋 2종 + 라이선스 전문(OFL-*.txt)
 └── README.md
 ```
 
@@ -22,23 +24,33 @@ kimandlee-renewal/
 | `hero-orchard.jpg`, `story-orchard.jpg`, `blossom.jpg`, `apples-closeup.jpg`, `apples-branch.jpg`, `farm-landscape.jpg` | 구글 드라이브 `이기순 소책자.pptx` 내 실제 과수원·사과 사진 (날짜 스탬프 부분 크롭) |
 | `product-busa-5kg.jpg`, `product-busa-10kg.jpg` | 네이버 스마트스토어 김앤리사과 상품 이미지 |
 | `product-juice.jpg`, `product-juice-pouch.jpg` | 네이버 스마트스토어 사과즙 상품 이미지 |
-| `places/herb-island.jpg` | Wikimedia Commons `Korea-Pocheon-Herb Island-Sunflower an others-01.jpg` — Jinho Jung, CC BY-SA 2.0 |
-| `places/art-valley.jpg` | Wikimedia Commons `Art Valley In Korea (65750913).jpeg` — Sakku Cat, CC BY 3.0 |
-| `places/sinbuk-oncheon.jpg` | 한국관광공사 대한민국 구석구석 `신북온천리조트` 대표 사진 — 공공누리 제1유형(출처표시) |
-| `places/sanjeong-lake.jpg` | 한국관광공사 대한민국 구석구석 `포천 산정호수` 대표 사진 — 공공누리 제1유형(출처표시) |
-| `places/hantan-skybridge.jpg` | 한국관광공사 대한민국 구석구석 `포천 한탄강 하늘다리` 대표 사진 — 공공누리 제1유형(출처표시) |
-| `places/arboretum.jpg` | Wikimedia Commons `국립수목원 전나무숲 01` — Pulpitara, CC BY-SA 3.0 |
+| `places/herb-island.jpg` 등 | Wikimedia Commons [Korea-Pocheon-Herb Island-Sunflower an others-01.jpg](https://commons.wikimedia.org/wiki/File:Korea-Pocheon-Herb_Island-Sunflower_an_others-01.jpg) — Jinho Jung, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `places/art-valley.jpg` 등 | Wikimedia Commons [Art Valley In Korea (65750913).jpeg](https://commons.wikimedia.org/wiki/File:Art_Valley_In_Korea_(65750913).jpeg) — Sakku Cat, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `places/sinbuk-oncheon.jpg` | 한국관광공사 대한민국 구석구석 `신북온천리조트` 대표 사진(940×626) — 공공누리(출처표시) 공공저작물, **원본 바이트 그대로 사용** |
+| `places/sanjeong-lake.jpg` | 한국관광공사 대한민국 구석구석 `포천 산정호수` 대표 사진(940×627) — 공공누리(출처표시) 공공저작물, **원본 바이트 그대로 사용** |
+| `places/hantan-skybridge.jpg` | 한국관광공사 대한민국 구석구석 `포천 한탄강 하늘다리` 대표 사진(940×627) — 공공누리(출처표시) 공공저작물, **원본 바이트 그대로 사용** |
+| `places/arboretum.jpg` 등 | Wikimedia Commons [국립수목원 전나무숲 01](https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%A6%BD%EC%88%98%EB%AA%A9%EC%9B%90_%EC%A0%84%EB%82%98%EB%AC%B4%EC%88%B2_(Needle_Fir_forest_in_the_Korea_National_Arboretum)_01.jpg) — Pulpitara, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
-장소 사진은 모두 `assets/places/`에 로컬 저장(외부 핫링크 없음)했고, 원본 800×533으로 자른 뒤 AVIF·WebP·JPG로 내보냈습니다.
+장소 사진은 모두 `assets/places/`에 로컬 저장(외부 핫링크 없음)했습니다.
 
-원본 파일(다운로드본)은 `work/kimandlee-renewal-reference/`와 `downloads/drive-kimandlee/`에 보관되어 있습니다.
-(`reference` 폴더는 배포 대상이 아닙니다.)
+- **Wikimedia Commons 3장**(허브아일랜드·포천아트밸리·국립수목원): 800×533으로 크기 조정(아트밸리·수목원은 가운데 3:2 크롭)하고 AVIF·WebP·JPG로 변환했습니다. 카드마다 작성자, 원본 파일 제목과 링크, 라이선스 링크(CC BY-SA 2.0 / CC BY 3.0 / CC BY-SA 3.0), 변경 내용(크롭·크기 조정·포맷 변환)을 적었습니다. CC BY-SA 사진은 변경한 사진도 같은 라이선스로 제공한다고 명시했습니다.
+- **한국관광공사 3장**(신북온천·산정호수·한탄강 하늘다리): 2026-12-24 재확인 결과, 대한민국 구석구석 상세 페이지와 공개 API 응답에는 사진별 공공누리 세부 유형(`cpyrhtDivCd`: 제1유형 또는 제3유형)이 표시되지 않았고, 데이터포털 TourAPI는 인증키가 있어야 조회할 수 있었습니다. TourAPI 사진은 제1유형·제3유형만 제공되며 제3유형은 변경 금지이므로, 어느 유형이든 조건을 충족하도록 **크기 조정·포맷 변환 없이 CDN 원본 JPEG을 그대로** 사용하고(sha256 일치 확인) 카드에는 특정 유형을 단정하지 않고 "공공누리(출처표시) 공공저작물 · 원본 이미지 그대로 사용"으로 적었습니다. 세부 유형을 확정하려면 공공데이터포털 TourAPI 인증키로 `detailImage2`의 `cpyrhtDivCd`를 확인해야 합니다.
 
-### 웹폰트
+과수원·상품 사진 원본은 `work/kimandlee-renewal-reference/`, `downloads/drive-kimandlee/`, 장소 사진 원본과 재설치 자료는 `work/kimandlee-places-photos/`·`downloads/kimandlee-places-photos-2026-12-24/`에 있습니다. (`reference` 폴더는 배포 대상이 아닙니다.)
 
-- **Pretendard Variable** — jsDelivr CDN (`pretendardvariable-dynamic-subset.min.css`)
-- **Noto Serif KR** — Google Fonts CDN (400/500/600/700)
-- 오프라인에서 열어도 시스템 폰트로 자연스럽게 대체됩니다.
+### 웹폰트 (2026-12-24부터 자체 호스팅)
+
+- **KimAndLee Sans** — Pretendard Variable(OFL 1.1)의 서브셋, `assets/fonts/KimAndLeeSans-subset.woff2` (약 97KB)
+- **KimAndLee Serif** — Noto Serif KR(OFL 1.1)의 서브셋, `assets/fonts/KimAndLeeSerif-subset.woff2` (약 151KB)
+- 두 글꼴 모두 `index.html`·`script.js`에 쓰인 글자만 남겨 축소했습니다. 글꼴을 추가하거나 문구를 크게 바꾸면 빠진 글자는 시스템 글꼴로 대체되므로, 필요하면 원본 글꼴(OFL)로 다시 서브셋을 만들어 바꿉니다.
+- Pretendard는 OFL에 예약 글꼴 이름('Pretendard')이 있어, 수정한 서브셋은 이름을 KimAndLee Sans/Serif로 바꿔 배포합니다. 라이선스 전문은 `assets/fonts/OFL-Pretendard.txt`, `assets/fonts/OFL-NotoSerifKR.txt`.
+- 이전에 쓰던 Google Fonts·jsDelivr CDN 요청은 모두 제거했습니다(외부 도메인으로 나가는 요청 0건).
+
+### 개인정보 · 이용 안내
+
+- 푸터 하단(`#legal`)에 회원가입·결제·입력 폼 없음, 주문·결제는 판매 플랫폼 약관 적용, GitHub Pages 호스팅의 서버 접속 기록 가능성, 쿠키·추적 도구 미사용, 글꼴·사진 라이선스를 안내합니다.
+- 이 사이트는 쿠키·localStorage·분석 스크립트·외부 폰트를 사용하지 않습니다.
+- 이 문서는 기술·표기 정비이며 변호사의 법률 자문을 대신하지 않습니다.
 
 ## 배포 방법
 
@@ -83,8 +95,10 @@ kimandlee-renewal/
 
 ## 업로드 전 진두님/대표님께 확인하면 좋은 항목
 
-1. **'착색제 없이' 문구** — 요청서에 포함된 표현이며, 드라이브 자료에서 직접 확인된 것은 '제초제 미사용 · 수확 30일 전 농약 중단'입니다. 실제 재배 방식과 맞는지 확인 후 필요하면 문구를 조정하세요.
+1. **~~'착색제 없이' 문구~~ → 2026-12-24 정비: 제거** — 드라이브 자료에서 직접 확인된 것은 '제초제 미사용 · 수확 30일 전 농약 중단'뿐이라, '붉은빛은 햇빛이 냅니다'로 바꿨고 '잔류 농약이 없으니/걱정 없이', '친환경 재배', '무첨가', '몸에 좋은' 같은 단정·오인 우려 표현도 사실 중심 표현으로 다듬었습니다. 실제 재배·가공 방식과 다른 점이 있으면 알려 주세요.
 2. **면적·수목 수** — 7,490㎡는 기존 정리 자료 기준, 360여 그루는 소책자 기준입니다. 최신 실측이 다르면 수정하세요.
 3. **홍로** — 현재 스토어에 없어 가격 없이 '추석 시즌 문의'로만 안내했습니다. 시즌 가격·오픈 시점이 정해지면 상품 카드로 바꿀 수 있습니다.
 4. **전화번호** — 사업용 번호가 010-9497-2469가 맞는지 최종 확인(진두님 개인 번호 010-5279-2469와 별개).
 5. **HACCP 인증번호 2016-274 / 11번가·스토어의 GAP 인증번호** — 스토어 등록 정보 기준입니다. 최신 인증서와 대조해 주세요.
+6. **당도 15 브릭스 이상** — 스마트스토어 상품 정보 기준입니다. 해마다 실제 측정값이 다르거나 선별 기준이 바뀌면 문구를 조정하세요.
+7. **한국관광공사 사진 3장의 공공누리 세부 유형** — 공공데이터포털 TourAPI 인증키가 있으면 `detailImage2`의 `cpyrhtDivCd`로 제1유형/제3유형을 확인할 수 있습니다. 현재는 두 유형 모두에 유효한 '원본 그대로 사용 + 출처표시'로 두었습니다.

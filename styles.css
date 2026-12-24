@@ -3,6 +3,26 @@
    Warm ivory · deep forest green · apple red · editorial farm brand
    ========================================================================== */
 
+/* 웹폰트: 외부 CDN 요청 없이 자체 호스팅하는 OFL 라이선스 서브셋(assets/fonts/).
+   원본 글꼴 Pretendard(OFL 1.1, 예약 글꼴 이름 있음)와 Noto Serif KR(OFL 1.1)을
+   이 사이트 문구에 쓰인 글자만 남겨 축소했고, OFL 조건에 따라 이름을 바꿔 배포합니다.
+   라이선스 전문은 assets/fonts/OFL-*.txt 참조. */
+@font-face {
+  font-family: "KimAndLee Sans";
+  src: url("assets/fonts/KimAndLeeSans-subset.woff2") format("woff2");
+  font-weight: 45 930;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimAndLee Serif";
+  src: url("assets/fonts/KimAndLeeSerif-subset.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --ivory: #FAF7F2;
   --ivory-deep: #F1ECE2;
@@ -18,8 +38,8 @@
   --muted: #5F6B63;
   --line: rgba(30, 58, 47, 0.12);
   --line-strong: rgba(30, 58, 47, 0.22);
-  --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
-  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+  --serif: "KimAndLee Serif", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --sans: "KimAndLee Sans", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --container: 1220px;
   --radius: 22px;
@@ -1805,7 +1825,8 @@ section:focus {
 }
 
 .footer__nav h2,
-.footer__info h2 {
+.footer__info h2,
+.footer__legal h2 {
   margin-bottom: 18px;
   color: var(--apple-soft);
   font-family: var(--sans);
@@ -1828,6 +1849,41 @@ section:focus {
 
 .footer__nav a:hover,
 .footer__info a:hover {
+  color: #fff;
+}
+
+.footer__legal {
+  grid-column: 1 / -1;
+  padding-top: 30px;
+  border-top: 1px solid rgba(250, 247, 242, 0.13);
+}
+
+.footer__legal h2 {
+  margin-bottom: 14px;
+}
+
+.footer__legal ul {
+  display: grid;
+  gap: 8px;
+  max-width: 980px;
+}
+
+.footer__legal li {
+  color: rgba(250, 247, 242, 0.84);
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+
+.footer__legal a,
+.footer__bottom a {
+  color: rgba(250, 247, 242, 0.92);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.footer__legal a:hover,
+.footer__bottom a:hover {
   color: #fff;
 }
 
@@ -2184,6 +2240,18 @@ section:focus {
     min-height: 44px;
     min-width: 44px;
     padding: 0 2px;
+  }
+
+  .footer__legal a,
+  .footer__bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+  }
+
+  .footer__legal li {
+    font-size: 0.82rem;
   }
 
   .section {
