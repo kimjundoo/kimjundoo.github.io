@@ -1819,16 +1819,17 @@ section:focus {
 }
 
 .contact__list li {
-  display: flex;
-  gap: 10px;
+  position: relative;
+  padding-left: 16px;
 }
 
 .contact__list li::before {
   content: "";
-  flex-shrink: 0;
+  position: absolute;
+  top: 0.68em;
+  left: 0;
   width: 6px;
   height: 6px;
-  margin-top: 0.68em;
   border-radius: 50%;
   background: var(--apple);
 }
