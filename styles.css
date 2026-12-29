@@ -325,6 +325,32 @@ section:focus {
   transform: scaleX(1);
 }
 
+/* 상단 메뉴 끝의 '문의 남기기' 버튼: 어두운 첫 화면과 밝은 스크롤 헤더 모두에서 currentColor로 맞춘다 */
+.nav__list a.nav__contact {
+  padding: 8px 15px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav__list a.nav__contact::after {
+  display: none;
+}
+
+.nav__list a.nav__contact:hover {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--pine);
+}
+
+.site-header.is-scrolled .nav__list a.nav__contact:hover {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--ivory);
+}
+
 .nav__actions {
   display: none;
 }
@@ -2291,6 +2317,25 @@ section:focus {
 
   .nav__list a::after {
     display: none;
+  }
+
+  .nav__list a.nav__contact {
+    margin-top: 16px;
+    padding: 13px 18px;
+    border: 1px solid var(--pine);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .nav__list a.nav__contact:hover,
+  .site-header.is-scrolled .nav__list a.nav__contact:hover {
+    background: rgba(30, 58, 47, 0.06);
+    border-color: var(--pine);
+    color: var(--pine);
   }
 
   .nav__actions {

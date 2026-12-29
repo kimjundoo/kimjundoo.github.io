@@ -292,9 +292,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     GoatCounter: 메뉴에서 가장 많이 찾는 섹션을 이벤트로 센다
+     GoatCounter: 메뉴·첫 화면 배너에서 가장 많이 찾는 섹션을 이벤트로 센다
+     .nav__list 안의 '문의 남기기'(section-contact)도 여기 포함된다.
      ------------------------------------------------------------------------ */
-  document.querySelectorAll('.nav__list a[href^="#"], .footer__nav a[href^="#"]').forEach(function (link) {
+  document.querySelectorAll('.nav__list a[href^="#"], .footer__nav a[href^="#"], .hero__actions a[href^="#"]').forEach(function (link) {
     link.addEventListener('click', function () {
       var id = (link.getAttribute('href') || '').slice(1);
       if (!id || !window.goatcounter || !window.goatcounter.count) return;
