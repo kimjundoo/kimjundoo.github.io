@@ -230,6 +230,79 @@
   }
 
   /* ------------------------------------------------------------------------
+     Contact form → Google Form (formResponse)
+     동의를 받은 내용만 Google 설문지로 보낸다. JS가 없으면 브라우저 기본 제출로 넘어간다.
+     ------------------------------------------------------------------------ */
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    var contactStatus = document.getElementById('contact-status');
+    var contactSubmit = contactForm.querySelector('button[type="submit"]');
+    var contactSubmitLabel = contactSubmit ? contactSubmit.textContent : '';
+    var contactSending = false;
+
+    var setContactStatus = function (message, kind) {
+      if (!contactStatus) return;
+      contactStatus.textContent = message;
+      contactStatus.classList.remove('is-success', 'is-error');
+      if (kind) contactStatus.classList.add(kind);
+    };
+
+    contactForm.addEventListener('submit', function (event) {
+      if (!window.fetch || !window.FormData || !window.URLSearchParams) return;
+      event.preventDefault();
+      if (contactSending) return;
+
+      // 사람이 보이지 않는 함정 칸에 값이 들어 있으면 조용히 버린다
+      var trap = contactForm.querySelector('[name="_gotcha"]');
+      if (trap && trap.value) return;
+
+      contactSending = true;
+      if (contactSubmit) {
+        contactSubmit.disabled = true;
+        contactSubmit.textContent = '보내는 중…';
+      }
+      setContactStatus('보내는 중입니다…', '');
+
+      var data = new FormData(contactForm);
+      var body = new URLSearchParams();
+      data.forEach(function (value, key) {
+        body.append(key, value);
+      });
+
+      fetch(contactForm.getAttribute('action'), {
+        method: 'POST',
+        mode: 'no-cors',
+        body: body
+      }).then(function () {
+        contactForm.reset();
+        setContactStatus('문의가 접수되었습니다. 확인 후 연락드리겠습니다.', 'is-success');
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: 'contact-submit', title: '문의 폼 접수', event: true });
+        }
+      }).catch(function () {
+        setContactStatus('보내지 못했습니다. 잠시 후 다시 시도해 주시거나, 전화 010-9497-2469·문자 또는 아래 “직접 열기”로 보내 주세요.', 'is-error');
+      }).then(function () {
+        contactSending = false;
+        if (contactSubmit) {
+          contactSubmit.disabled = false;
+          contactSubmit.textContent = contactSubmitLabel;
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     GoatCounter: 메뉴에서 가장 많이 찾는 섹션을 이벤트로 센다
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('.nav__list a[href^="#"], .footer__nav a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var id = (link.getAttribute('href') || '').slice(1);
+      if (!id || !window.goatcounter || !window.goatcounter.count) return;
+      window.goatcounter.count({ path: 'section-' + id, title: link.textContent.trim(), event: true });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
      New-window links: tell screen readers
      ------------------------------------------------------------------------ */
   document.querySelectorAll('a[target="_blank"]').forEach(function (link) {

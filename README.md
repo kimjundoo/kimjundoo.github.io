@@ -48,9 +48,18 @@ kimandlee-renewal/
 
 ### 개인정보 · 이용 안내
 
-- 푸터 하단(`#legal`)에 회원가입·결제·입력 폼 없음, 주문·결제는 판매 플랫폼 약관 적용, GitHub Pages 호스팅의 서버 접속 기록 가능성, 쿠키·추적 도구 미사용, 글꼴·사진 라이선스를 안내합니다.
-- 이 사이트는 쿠키·localStorage·분석 스크립트·외부 폰트를 사용하지 않습니다.
+- 푸터 하단(`#legal`)에 문의 칸의 개인정보 수집·이용(수집 항목·목적·보유 6개월·동의 거부 권리), 문의 접수에 쓰는 Google Forms·스프레드시트 저장, 주문·결제는 판매 플랫폼 약관 적용, GitHub Pages 호스팅의 서버 접속 기록 가능성, 쿠키 없는 방문 통계(GoatCounter), 글꼴·사진 라이선스를 안내합니다.
+- 이 사이트는 쿠키·localStorage를 쓰지 않으며, 방문 통계는 쿠키 없이 개인을 식별하지 않는 GoatCounter(무료·오픈소스)만 사용합니다. 외부 폰트는 자체 호스팅 그대로입니다.
 - 이 문서는 기술·표기 정비이며 변호사의 법률 자문을 대신하지 않습니다.
+
+### 주문·문의 남기기와 방문 통계 (2026-12-29 추가)
+
+- **문의 칸(`#contact`)**: `index.html`의 `<form id="contact-form">`이 Google Form `김앤리사과 주문·문의 남기기`(폼 ID `1A9Y1v0_l29apnpYgUdLJqCiKLEKzqFvfRweqpJSaSJ8`)의 `formResponse`로 `fetch(..., {mode:'no-cors'})` POST합니다. JS가 없으면 브라우저 기본 제출로 같은 주소에 보냅니다.
+  - 응답 주소: `https://docs.google.com/forms/d/e/1FAIpQLScdSMDD99xtwunprsfjckVZqbh5wDpEq9WowFuuOdHaeYp2-A/viewform`
+  - 응답 스프레드시트: `김앤리사과 주문·문의 응답` (시트 ID `13XzQ6iJ0SqEd_TaEepyTlOmLmykjVxcMYmQgVJmT8Lw`, 첫 탭 `설문지 응답 시트1`, 표 `Form_Responses`)
+  - 필드 이름: 이름 `entry.1198273295` · 연락처 `entry.54537841` · 문의 종류 `entry.1832594189` (드롭다운) · 문의 내용 `entry.1696460756` · 개인정보 동의 `entry.1055737820`(체크박스, 값은 옵션 문구 그대로). 질문을 바꾸면 `entry.` 번호도 바뀌니 폼 응답 페이지 HTML의 `FB_PUBLIC_LOAD_DATA_`에서 다시 확인합니다.
+  - 아침 브리핑에서 새 문의 확인: `gog forms responses list 1A9Y1v0_l29apnpYgUdLJqCiKLEKzqFvfRweqpJSaSJ8` 또는 `gog sheets get 13XzQ6iJ0SqEd_TaEepyTlOmLmykjVxcMYmQgVJmT8Lw '설문지 응답 시트1!A2:F20'`
+- **방문 통계**: GoatCounter `kimandlee` 계정(대시보드 `https://kimandlee.goatcounter.com`). `<head>`의 `data-goatcounter="https://kimandlee.goatcounter.com/count"` 스크립트가 유일한 외부 요청이며, 쿠키를 쓰지 않습니다. `script.js`는 메뉴 클릭(`section-<id>`)과 문의 폼 접수(`contact-submit`)를 GoatCounter 이벤트로 셉니다.
 
 ## 배포 방법
 
