@@ -2171,6 +2171,45 @@ section:focus {
   line-height: 1.65;
 }
 
+/* 방문자 수(GoatCounter) — 저작권·안내 줄 아래 한 줄로 조용히 놓는다 */
+.footer__visitors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  flex-basis: 100%;
+  color: rgba(250, 247, 242, 0.78);
+  font-size: 0.78rem;
+}
+
+.footer__visitors-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+}
+
+/* [hidden]이어도 위 display 값이 이기지 않도록 명시한다 */
+.footer__visitors-count[hidden] {
+  display: none;
+}
+
+.footer__visitors-num {
+  color: var(--apple-soft);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer__bottom .footer__visitors-link {
+  color: rgba(250, 247, 242, 0.7);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  text-underline-offset: 3px;
+}
+
+.footer__bottom .footer__visitors-link:hover {
+  color: #fff;
+}
+
 /* --------------------------------------------------------------------------
    Scroll reveal
    -------------------------------------------------------------------------- */

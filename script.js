@@ -304,6 +304,31 @@
   });
 
   /* ------------------------------------------------------------------------
+     GoatCounter: 푸터의 누적 방문자 수
+     이 홈페이지(/)의 조회수를 공개 카운터에서 읽어 온다. 메뉴 클릭 같은 이벤트는
+     세지 않아 방문자 수가 부풀지 않는다. 쿠키·개인정보 없음.
+     응답이 없거나 실패하면 숫자는 숨김 상태로 둔다.
+     ------------------------------------------------------------------------ */
+  var visitorCountEl = document.getElementById('visitor-count');
+  if (visitorCountEl && window.fetch) {
+    fetch('https://kimandlee.goatcounter.com/counter/%2F.json')
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (data) {
+        var raw = data && (data.count || data.count_unique);
+        var digits = raw ? String(raw).replace(/[^0-9]/g, '') : '';
+        if (!digits) return;
+        var numEl = document.getElementById('visitor-count-num');
+        if (numEl) numEl.textContent = Number(digits).toLocaleString('ko-KR');
+        visitorCountEl.hidden = false;
+      })
+      .catch(function () {
+        /* 실패해도 숫자 자리만 숨겨져 푸터가 깨지지 않는다 */
+      });
+  }
+
+  /* ------------------------------------------------------------------------
      New-window links: tell screen readers
      ------------------------------------------------------------------------ */
   document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
