@@ -2785,28 +2785,6 @@ section:focus {
   line-height: 1.72;
 }
 
-.archive-card--text {
-  background: var(--ivory-deep);
-  border-color: rgba(30, 58, 47, 0.1);
-}
-
-.archive-card--text:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.archive-card--text .archive-card__body {
-  justify-content: center;
-  padding: 24px 22px;
-}
-
-.archive-card--text h4 {
-  font-family: var(--serif);
-  font-size: 1.12rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
