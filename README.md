@@ -11,8 +11,9 @@ kimandlee-renewal/
 ├── index.html      # 전체 페이지 (시맨틱 마크업, JSON-LD LocalBusiness 포함)
 ├── styles.css      # 디자인 시스템 · 반응형 · 모바일 드로어 메뉴 · 스크롤 리빌
 ├── script.js       # 헤더 스크롤 상태 · 모바일 메뉴 · 활성 메뉴 · 계좌 복사 · 연도
-├── assets/         # 실제 농장·상품 사진 10장, 주변 볼거리 사진 6장, 자체 호스팅 글꼴
+├── assets/         # 실제 농장·상품 사진 10장, 주변 볼거리 사진 6장, 블로그 사진 10장, 자체 호스팅 글꼴
 │   ├── places/     # 포천 가볼 만한 곳 사진 6장 (출처·라이선스는 index.html 카드에 표기)
+│   ├── blog/       # 네이버 블로그에 올렸던 과수원 사진 10장 (사계절 사과밭·품종 카드·과수원 기록 갤러리)
 │   └── fonts/      # OFL 라이선스 글꼴 서브셋 2종 + 라이선스 전문(OFL-*.txt)
 └── README.md
 ```
@@ -31,7 +32,11 @@ kimandlee-renewal/
 | `places/hantan-skybridge.jpg` | 한국관광공사 대한민국 구석구석 `포천 한탄강 하늘다리` 대표 사진(940×627) — 공공누리(출처표시) 공공저작물, **원본 바이트 그대로 사용** |
 | `places/arboretum.jpg` 등 | Wikimedia Commons [국립수목원 전나무숲 01](https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%A6%BD%EC%88%98%EB%AA%A9%EC%9B%90_%EC%A0%84%EB%82%98%EB%AC%B4%EC%88%B2_(Needle_Fir_forest_in_the_Korea_National_Arboretum)_01.jpg) — Pulpitara, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
+| `blog/spring-orchard.jpg` 등 10장 | 김앤리사과 네이버 블로그(blog.naver.com/canlab)에 직접 올렸던 글의 사진 — 2026-12-29 백업(`downloads/naver-blog-privacy-2026-12-29/_raw/`)에서 개인정보·인물·문서가 없는 과수원 사진만 골라 사용 |
+
 장소 사진은 모두 `assets/places/`에 로컬 저장(외부 핫링크 없음)했습니다.
+
+- **블로그 사진 10장**(`assets/blog/`): 사과꽃·꽃봉오리·꽃사과·어린 홍로·익은 홍로·기꾸8호(부사)·단풍과 낙엽·눈 덮인 과수원만 골랐습니다. 사람·옛 전화번호·가격·문서 사진은 쓰지 않았습니다. 원본에서 카메라 날짜 스탬프와 사진 워터마크가 있던 부분(아래쪽 잘라냄)은 크롭했고, EXIF 등 메타데이터를 지워 RGB로 다시 저장(JPEG 품질 84, 가로 최대 1200px)했습니다.
 
 - **Wikimedia Commons 3장**(허브아일랜드·포천아트밸리·국립수목원): 800×533으로 크기 조정(아트밸리·수목원은 가운데 3:2 크롭)하고 AVIF·WebP·JPG로 변환했습니다. 카드마다 작성자, 원본 파일 제목과 링크, 라이선스 링크(CC BY-SA 2.0 / CC BY 3.0 / CC BY-SA 3.0), 변경 내용(크롭·크기 조정·포맷 변환)을 적었습니다. CC BY-SA 사진은 변경한 사진도 같은 라이선스로 제공한다고 명시했습니다.
 - **한국관광공사 3장**(신북온천·산정호수·한탄강 하늘다리): 2026-12-24 재확인 결과, 대한민국 구석구석 상세 페이지와 공개 API 응답에는 사진별 공공누리 세부 유형(`cpyrhtDivCd`: 제1유형 또는 제3유형)이 표시되지 않았고, 데이터포털 TourAPI는 인증키가 있어야 조회할 수 있었습니다. TourAPI 사진은 제1유형·제3유형만 제공되며 제3유형은 변경 금지이므로, 어느 유형이든 조건을 충족하도록 **크기 조정·포맷 변환 없이 CDN 원본 JPEG을 그대로** 사용하고(sha256 일치 확인) 카드에는 특정 유형을 단정하지 않고 "공공누리(출처표시) 공공저작물 · 원본 이미지 그대로 사용"으로 적었습니다. 세부 유형을 확정하려면 공공데이터포털 TourAPI 인증키로 `detailImage2`의 `cpyrhtDivCd`를 확인해야 합니다.

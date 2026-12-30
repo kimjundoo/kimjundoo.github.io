@@ -24,7 +24,7 @@
 
   <!-- 웹폰트는 외부 CDN을 쓰지 않고 이 사이트에서 직접 호스팅합니다(OFL 라이선스 서브셋, assets/fonts/). -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/KimAndLeeSerif-subset.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261230">
+  <link rel="stylesheet" href="styles.css?v=20261230b">
   <link rel="preload" as="image" href="assets/hero-orchard.avif" type="image/avif" fetchpriority="high">
 
   <script type="application/ld+json">
@@ -368,6 +368,9 @@
 
         <ol class="seasons-grid">
           <li class="season-step season-step--spring reveal">
+            <figure class="season-step__media">
+              <img src="assets/blog/spring-orchard.jpg" alt="하얀 사과꽃이 활짝 핀 사과나무가 양쪽으로 줄지어 선 과수원 길" loading="lazy" decoding="async" width="936" height="702">
+            </figure>
             <p class="season-step__label"><span>봄</span>3월 – 5월</p>
             <h3>가지치기, 그리고 하얀 꽃</h3>
             <p class="season-step__lead">3월의 눈이 그치면 사과나무 가지치기가 시작됩니다. 햇볕을 가리는 가지, 약한 가지, 열매 달기 좋지 않은 가지를 덜어냅니다.</p>
@@ -379,6 +382,9 @@
             </ul>
           </li>
           <li class="season-step season-step--summer reveal">
+            <figure class="season-step__media">
+              <img src="assets/blog/summer-green-apples.jpg" alt="잎 사이로 달린 푸른 빛 어린 홍로 사과" loading="lazy" decoding="async" width="936" height="610">
+            </figure>
             <p class="season-step__label"><span>여름</span>6월 – 8월</p>
             <h3>풀을 깎고, 열매를 키웁니다</h3>
             <p class="season-step__lead">망종이 지나면 풀이 무성해집니다. 예초기로 네 번을 깎아도 열흘이면 다시 자랍니다.</p>
@@ -389,6 +395,9 @@
             </ul>
           </li>
           <li class="season-step season-step--autumn reveal">
+            <figure class="season-step__media">
+              <img src="assets/blog/autumn-orchard.jpg" alt="맑은 가을 하늘 아래, 가지마다 붉은 홍로가 달린 과수원 길" loading="lazy" decoding="async" width="936" height="702">
+            </figure>
             <p class="season-step__label"><span>가을</span>9월 – 11월</p>
             <h3>홍로를 딛고, 부사를 기다립니다</h3>
             <p class="season-step__lead">9월 초 추석 사과 홍로를 수확하고, 10월 마지막 주부터 늦가을 사과 부사(기꾸8호)를 딥니다. 해마다 날씨에 따라 익는 때가 조금씩 다릅니다.</p>
@@ -399,6 +408,9 @@
             </ul>
           </li>
           <li class="season-step season-step--winter reveal">
+            <figure class="season-step__media">
+              <img src="assets/blog/winter-snow-orchard.jpg" alt="눈이 소복이 쌓인 겨울 과수원, 하얗게 덮인 사과나무 줄과 길" loading="lazy" decoding="async" width="800" height="505">
+            </figure>
             <p class="season-step__label"><span>겨울</span>12월 – 2월</p>
             <h3>눈 덮인 밭, 다음 해를 준비합니다</h3>
             <p class="season-step__lead">수확을 마친 과수원에 눈이 내리면 밭이 눈썰매장이 됩니다. 겨울 내내 나무를 돌보며 다음 해를 준비합니다.</p>
@@ -416,16 +428,25 @@
           </div>
           <div class="variety-grid">
             <article class="variety-card variety-card--hongro">
+              <figure class="variety-card__media">
+                <img src="assets/blog/hongro-red.jpg" alt="잎 사이로 붉게 잘 익은 홍로 사과 한 알" loading="lazy" decoding="async" width="936" height="799">
+              </figure>
               <p class="variety-card__tag">추석 사과</p>
               <h4>홍로</h4>
               <p>4월 말 사과꽃이 벚꽃처럼 많이 핍니다. 8월 말에서 9월 초, 추석을 앞두고 붉게 익습니다.</p>
             </article>
             <article class="variety-card variety-card--busa">
+              <figure class="variety-card__media">
+                <img src="assets/blog/busa-branch.jpg" alt="가지를 가득 채우며 붉게 익어 가는 기꾸8호(부사) 사과" loading="lazy" decoding="async" width="936" height="702">
+              </figure>
               <p class="variety-card__tag">겨울 저장 사과</p>
               <h4>부사 (기꾸8호)</h4>
               <p>늦가을에 수확하는 만생종. 달콤하고 아삭하며 단단해서 보관이 오래갑니다. 당도 15 브릭스 이상.</p>
             </article>
             <article class="variety-card variety-card--flower">
+              <figure class="variety-card__media">
+                <img src="assets/blog/crabapple-blossom.jpg" alt="하얗고 분홍빛이 도는 꽃이 가득 핀 수분수 꽃사과 나무" loading="lazy" decoding="async" width="936" height="702">
+              </figure>
               <p class="variety-card__tag">수분수</p>
               <h4>꽃사과</h4>
               <p>사과는 다른 품종의 꽃가루가 있어야 열매를 맺습니다. 꽃사과를 함께 심어 수분을 돕습니다.</p>
@@ -1288,6 +1309,63 @@
               </li>
             </ol>
           </article>
+        </div>
+
+        <div class="archive-gallery reveal">
+          <div class="archive-gallery__head">
+            <p class="eyebrow">블로그에 남겼던 과수원 사진</p>
+            <p class="archive-gallery__note">2015년부터 2017년까지 네이버 블로그에 남긴 사과꽃, 열매, 낙엽, 눈 풍경 8장입니다.</p>
+          </div>
+          <ul class="archive-photo-grid">
+            <li class="archive-photo">
+              <figure>
+                <img src="assets/blog/blossom-closeup.jpg" alt="파란 하늘을 배경으로 가지에 활짝 핀 하얀 사과꽃" loading="lazy" decoding="async" width="936" height="702">
+                <figcaption><span>봄</span>활짝 핀 사과꽃</figcaption>
+              </figure>
+            </li>
+            <li class="archive-photo">
+              <figure>
+                <img src="assets/blog/spring-buds.jpg" alt="새 잎과 함께 올라온 분홍빛 사과 꽃봉오리" loading="lazy" decoding="async" width="936" height="702">
+                <figcaption><span>봄</span>사과 꽃봉오리</figcaption>
+              </figure>
+            </li>
+            <li class="archive-photo">
+              <figure>
+                <img src="assets/blog/crabapple-blossom.jpg" alt="하얗고 분홍빛이 도는 꽃이 가득 핀 수분수 꽃사과 나무" loading="lazy" decoding="async" width="936" height="702">
+                <figcaption><span>봄</span>수분수 꽃사과</figcaption>
+              </figure>
+            </li>
+            <li class="archive-photo">
+              <figure>
+                <img src="assets/blog/summer-green-apples.jpg" alt="잎 사이로 달린 푸른 빛 어린 홍로 사과" loading="lazy" decoding="async" width="936" height="610">
+                <figcaption><span>여름</span>7월의 홍로</figcaption>
+              </figure>
+            </li>
+            <li class="archive-photo archive-photo--bottom">
+              <figure>
+                <img src="assets/blog/hongro-red.jpg" alt="잎 사이로 붉게 잘 익은 홍로 사과 한 알" loading="lazy" decoding="async" width="936" height="799">
+                <figcaption><span>가을</span>잘 익은 홍로</figcaption>
+              </figure>
+            </li>
+            <li class="archive-photo">
+              <figure>
+                <img src="assets/blog/busa-branch.jpg" alt="가지를 가득 채우며 붉게 익어 가는 기꾸8호(부사) 사과" loading="lazy" decoding="async" width="936" height="702">
+                <figcaption><span>가을</span>기꾸8호(부사)</figcaption>
+              </figure>
+            </li>
+            <li class="archive-photo">
+              <figure>
+                <img src="assets/blog/autumn-leaves.jpg" alt="수확을 마친 늦가을 과수원, 나무 아래 바닥에 수북이 쌓인 갈색 낙엽" loading="lazy" decoding="async" width="936" height="702">
+                <figcaption><span>늦가을</span>단풍과 낙엽</figcaption>
+              </figure>
+            </li>
+            <li class="archive-photo">
+              <figure>
+                <img src="assets/blog/winter-snow-orchard.jpg" alt="눈이 소복이 쌓인 겨울 과수원, 하얗게 덮인 사과나무 줄과 길" loading="lazy" decoding="async" width="800" height="505">
+                <figcaption><span>겨울</span>눈 덮인 과수원</figcaption>
+              </figure>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

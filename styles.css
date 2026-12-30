@@ -2302,6 +2302,24 @@ section:focus {
   box-shadow: 0 24px 44px -30px rgba(30, 58, 47, 0.4);
 }
 
+.season-step__media {
+  margin: -28px -24px 20px;
+  overflow: hidden;
+  border-radius: 19px 19px 0 0;
+  background: var(--ivory-deep);
+}
+
+.season-step__media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.season-step:hover .season-step__media img {
+  transform: scale(1.03);
+}
+
 .season-step__label {
   display: flex;
   align-items: center;
@@ -2436,6 +2454,23 @@ section:focus {
 
 .variety-card--flower {
   border-left-color: #8FA67B;
+}
+
+.variety-card__media {
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ivory-deep);
+}
+
+.variety-card__media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.variety-card--hongro .variety-card__media img {
+  object-position: 50% 72%;
 }
 
 .variety-card__tag {
@@ -2714,6 +2749,66 @@ section:focus {
   color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.72;
+}
+
+.archive-gallery {
+  margin-top: 54px;
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+}
+
+.archive-gallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-bottom: 22px;
+}
+
+.archive-gallery__head .eyebrow {
+  margin-bottom: 0;
+}
+
+.archive-gallery__note {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.archive-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.archive-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--ivory-deep);
+}
+
+.archive-photo--bottom img {
+  object-position: 50% 100%;
+}
+
+.archive-photo figcaption {
+  margin-top: 9px;
+  color: var(--pine);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.archive-photo figcaption span {
+  display: inline-block;
+  margin-right: 7px;
+  color: var(--apple-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 /* --------------------------------------------------------------------------
@@ -3227,6 +3322,20 @@ section:focus {
 
   .season-step {
     padding: 24px 22px;
+  }
+
+  .season-step__media {
+    margin: -24px -22px 18px;
+  }
+
+  .archive-gallery {
+    margin-top: 42px;
+    padding-top: 30px;
+  }
+
+  .archive-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
   }
 
   .variety-block {
