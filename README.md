@@ -45,11 +45,18 @@ kimandlee-renewal/
 
 ### 웹폰트 (2026-12-24부터 자체 호스팅)
 
-- **KimAndLee Sans** — Pretendard Variable(OFL 1.1)의 서브셋, `assets/fonts/KimAndLeeSans-subset.woff2` (약 97KB)
-- **KimAndLee Serif** — Noto Serif KR(OFL 1.1)의 서브셋, `assets/fonts/KimAndLeeSerif-subset.woff2` (약 151KB)
-- 두 글꼴 모두 `index.html`·`script.js`에 쓰인 글자만 남겨 축소했습니다. 글꼴을 추가하거나 문구를 크게 바꾸면 빠진 글자는 시스템 글꼴로 대체되므로, 필요하면 원본 글꼴(OFL)로 다시 서브셋을 만들어 바꿉니다.
+- **KimAndLee Sans** — Pretendard Variable(OFL 1.1)의 서브셋, `assets/fonts/KimAndLeeSans-subset.woff2` (약 125KB)
+- **KimAndLee Serif** — Noto Serif KR(OFL 1.1)의 서브셋, `assets/fonts/KimAndLeeSerif-subset.woff2` (약 193KB)
+- 두 글꼴 모두 `index.html`·`script.js`에 쓰인 글자만 남겨 축소했습니다. 글꼴을 추가하거나 문구를 크게 바꾸면 빠진 글자는 시스템 글꼴로 대체되므로, 필요하면 원본 글꼴(OFL)로 다시 서브셋을 만들어 바꿉니다. 2026-12-30 `#health` 섹션 추가 때 새 글자를 포함해 다시 만들었습니다.
 - Pretendard는 OFL에 예약 글꼴 이름('Pretendard')이 있어, 수정한 서브셋은 이름을 KimAndLee Sans/Serif로 바꿔 배포합니다. 라이선스 전문은 `assets/fonts/OFL-Pretendard.txt`, `assets/fonts/OFL-NotoSerifKR.txt`.
 - 이전에 쓰던 Google Fonts·jsDelivr CDN 요청은 모두 제거했습니다(외부 도메인으로 나가는 요청 0건).
+
+### 사과의 영양과 건강 정보 (`#health`, 2026-12-30 추가)
+
+- `#seasons`(03 사계절 사과밭) 뒤에 `04 — 사과의 영양과 건강 정보` 섹션을 넣고, 뒤 섹션 눈썹 번호를 `05`~`10`으로 다시 매겼습니다. 푸터 '둘러보기'에 `사과 건강 정보` 링크를 추가했습니다(상단 내비는 그대로).
+- 100g당 영양 성분표는 농촌진흥청 국립농업과학원 농식품 올바로 **국가표준식품성분 DB** `사과, 생것`(농진청 '20, 사과 생것 평균값)과 농식품정보누리 `사과(부사) 영양 정보`(원자료: 농촌진흥청 국가표준식품성분표 제9차 개정판, 2017)를 나란히 실었습니다. USDA FoodData Central `Apples, raw, with skin`(FDC ID 171688)은 참고 수치로만 인용했습니다.
+- 핵심 영양 카드 6개(식이섬유·펙틴, 폴리페놀·퀘르세틴, 칼륨, 비타민 C·유기산, 수분·열량, 껍질째 먹는 법·보관)와 참고 출처 6곳은 2026-12-30 직접 열어 확인한 내용만 적었습니다. 출처는 농식품 올바로(국가표준식품성분 DB), 농촌진흥청 농사로 `이달의 식재료 — 사과`, 식품의약품안전처 식품안전나라 `잔류농약 효과적 제거법`, 농식품정보누리 `사과(부사) 영양 정보`, Harvard T.H. Chan School of Public Health The Nutrition Source `Apples`, USDA FoodData Central `Apples, raw, with skin`입니다.
+- 식품표시광고법을 고려해 질병의 예방·치료 효능으로 오인할 표현은 쓰지 않았고, 섹션 상단에 `아래 내용은 일반적인 식품·영양 정보이며, 김앤리사과의 특정 제품에 대한 질병 예방·치료 효능을 뜻하지 않습니다.` 안내를 넣었습니다.
 
 ### 개인정보 · 이용 안내
 
