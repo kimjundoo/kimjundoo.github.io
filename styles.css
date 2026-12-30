@@ -2255,6 +2255,467 @@ section:focus {
   transition-delay: 0.21s;
 }
 
+.js .seasons-grid .season-step:nth-child(2).reveal {
+  transition-delay: 0.07s;
+}
+
+.js .seasons-grid .season-step:nth-child(3).reveal {
+  transition-delay: 0.14s;
+}
+
+.js .seasons-grid .season-step:nth-child(4).reveal,
+.js .variety-card:nth-child(3).reveal {
+  transition-delay: 0.21s;
+}
+
+/* --------------------------------------------------------------------------
+   Seasons (사계절 사과밭)
+   -------------------------------------------------------------------------- */
+
+.seasons {
+  background: var(--white);
+}
+
+.seasons .section-head--split {
+  margin-bottom: 48px;
+}
+
+.seasons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.season-step {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 26px;
+  background: var(--ivory);
+  border: 1px solid rgba(30, 58, 47, 0.08);
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.season-step:hover {
+  transform: translateY(-4px);
+  border-color: rgba(30, 58, 47, 0.16);
+  box-shadow: 0 24px 44px -30px rgba(30, 58, 47, 0.4);
+}
+
+.season-step__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.season-step__label span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.season-step--spring .season-step__label span {
+  background: #F4DCD3;
+  color: #8E2A24;
+}
+
+.season-step--summer .season-step__label span {
+  background: #DCE7D4;
+  color: #214433;
+}
+
+.season-step--autumn .season-step__label span {
+  background: var(--apple);
+  color: #fff;
+}
+
+.season-step--winter .season-step__label span {
+  background: var(--pine);
+  color: var(--ivory);
+}
+
+.season-step h3 {
+  margin-bottom: 12px;
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+}
+
+.season-step__lead {
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 0.91rem;
+  line-height: 1.8;
+}
+
+.season-step__list {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.season-step__list li {
+  position: relative;
+  padding: 6px 0 6px 15px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.72;
+}
+
+.season-step__list li::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--apple);
+}
+
+.variety-block {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.variety-block__head,
+.credentials__head,
+.tips__head {
+  margin-bottom: 22px;
+}
+
+.variety-block__head .eyebrow,
+.credentials__head .eyebrow,
+.tips__head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.variety-block__head h3,
+.credentials__head h3,
+.tips__head h3 {
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.variety-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.variety-card {
+  padding: 24px 26px 24px;
+  background: var(--ivory);
+  border-left: 4px solid var(--apple);
+  border-radius: 16px;
+}
+
+.variety-card--busa {
+  border-left-color: var(--pine);
+}
+
+.variety-card--flower {
+  border-left-color: #8FA67B;
+}
+
+.variety-card__tag {
+  margin-bottom: 6px;
+  color: var(--apple-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.variety-card h4 {
+  margin-bottom: 8px;
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.variety-card > p:last-child {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.credentials {
+  margin-top: 48px;
+  padding: 34px 36px 26px;
+  background: var(--pine);
+  border-radius: 24px;
+  color: var(--ivory);
+}
+
+.credentials__head .eyebrow {
+  color: var(--apple-soft);
+}
+
+.credentials__head h3 {
+  color: #fff;
+}
+
+.credentials__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  border-top: 1px solid rgba(250, 247, 242, 0.16);
+}
+
+.credentials__list li {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(250, 247, 242, 0.16);
+}
+
+.credentials__list strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #F6E9D7;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.credentials__list p {
+  color: rgba(250, 247, 242, 0.8);
+  font-size: 0.86rem;
+  line-height: 1.72;
+}
+
+.tips {
+  margin-top: 48px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tip-card {
+  padding: 24px 26px 24px;
+  background: var(--ivory);
+  border: 1px solid rgba(30, 58, 47, 0.08);
+  border-radius: 18px;
+}
+
+.tip-card h4 {
+  margin-bottom: 8px;
+  color: var(--apple-dark);
+  font-family: var(--serif);
+  font-size: 1.16rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tip-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   Gift (선물용 사과)
+   -------------------------------------------------------------------------- */
+
+.gift-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  min-height: 320px;
+  margin-top: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 120% at 0% 100%, rgba(200, 62, 55, 0.1), transparent 65%),
+    var(--ivory-soft);
+  border: 1px solid rgba(200, 62, 55, 0.2);
+  border-radius: 24px;
+}
+
+.gift-card__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 46px 40px;
+}
+
+.gift-card__copy h3 {
+  margin-bottom: 14px;
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+}
+
+.gift-card__lead {
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+.gift-card__points {
+  margin-bottom: 22px;
+  border-top: 1px solid rgba(30, 58, 47, 0.14);
+}
+
+.gift-card__points li {
+  position: relative;
+  padding: 9px 0 9px 16px;
+  border-bottom: 1px solid rgba(30, 58, 47, 0.1);
+  color: var(--muted);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+.gift-card__points li::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--apple);
+}
+
+.gift-card__points strong {
+  margin-right: 6px;
+  color: var(--pine);
+  font-weight: 700;
+}
+
+.gift-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gift-card__actions .btn {
+  padding: 14px 22px;
+  font-size: 0.91rem;
+}
+
+.gift-card__note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.gift-card__visual {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.gift-card__visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Archive (과수원 기록)
+   -------------------------------------------------------------------------- */
+
+.archive {
+  background: var(--white);
+}
+
+.archive-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.archive-year {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 36px;
+  padding: 32px 36px 34px;
+  background: var(--ivory);
+  border: 1px solid rgba(30, 58, 47, 0.08);
+  border-radius: var(--radius);
+}
+
+.archive-year__head h3 {
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.archive-year__head p {
+  margin-top: 8px;
+  color: var(--apple-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.archive-list {
+  columns: 2;
+  column-gap: 40px;
+}
+
+.archive-list li {
+  display: block;
+  break-inside: avoid;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+.archive-list__date {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--apple-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.archive-list strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--pine);
+  font-size: 0.97rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.archive-list p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.72;
+}
+
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
@@ -2298,9 +2759,18 @@ section:focus {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+
+  .seasons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .variety-grid,
+  .tips-grid {
+    gap: 14px;
+  }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 980px) { 
   :root {
     --header-h: 72px;
   }
@@ -2475,6 +2945,30 @@ section:focus {
   .season-card__media {
     min-height: 0;
     aspect-ratio: 16 / 8;
+  }
+
+  .gift-card {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-card__visual {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 8;
+  }
+
+  .gift-card__copy {
+    padding: 34px 30px 36px;
+  }
+
+  .credentials {
+    padding: 30px 28px 22px;
+  }
+
+  .archive-year {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 26px;
+    padding: 28px 28px 30px;
   }
 
   .season-card__body {
@@ -2718,6 +3212,70 @@ section:focus {
 
   .principles__foot > p {
     font-size: 1.08rem;
+  }
+
+  .seasons-grid,
+  .variety-grid,
+  .tips-grid,
+  .credentials__list {
+    grid-template-columns: 1fr;
+  }
+
+  .seasons-grid {
+    gap: 14px;
+  }
+
+  .season-step {
+    padding: 24px 22px;
+  }
+
+  .variety-block {
+    margin-top: 42px;
+    padding-top: 32px;
+  }
+
+  .credentials {
+    padding: 26px 22px 14px;
+  }
+
+  .credentials__list {
+    gap: 0;
+  }
+
+  .tips {
+    margin-top: 40px;
+  }
+
+  .gift-card {
+    margin-top: 20px;
+  }
+
+  .gift-card__visual {
+    aspect-ratio: 16 / 9;
+  }
+
+  .gift-card__copy {
+    padding: 28px 22px 30px;
+  }
+
+  .gift-card__actions .btn {
+    width: 100%;
+    padding: 14px 14px;
+    font-size: 0.89rem;
+  }
+
+  .archive-year {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 22px 26px;
+  }
+
+  .archive-year__head h3 {
+    font-size: 1.9rem;
+  }
+
+  .archive-list {
+    columns: 1;
   }
 
   .product-grid {
