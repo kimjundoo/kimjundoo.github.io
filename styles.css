@@ -2643,6 +2643,59 @@ section:focus {
   font-weight: 700;
 }
 
+.gift-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 6px;
+  margin-bottom: 16px;
+  color: var(--pine);
+}
+
+.gift-card__price-name {
+  flex: 1 1 100%;
+  color: var(--apple-dark);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gift-card__price strong {
+  font-family: var(--serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.gift-card__price-unit {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.gift-card__price small {
+  margin-left: auto;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--pine);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.gift-card__buy {
+  margin-bottom: 12px;
+}
+
+.gift-card__buy-label {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
 .gift-card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -2652,6 +2705,13 @@ section:focus {
 .gift-card__actions .btn {
   padding: 14px 22px;
   font-size: 0.91rem;
+}
+
+.gift-card__actions--stores .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: 12px;
+  padding-left: 12px;
 }
 
 .gift-card__note {
@@ -3885,6 +3945,11 @@ section:focus {
     width: 100%;
     padding: 14px 14px;
     font-size: 0.89rem;
+  }
+
+  .gift-card__actions--stores .btn {
+    width: auto;
+    flex: 1 1 0;
   }
 
   .archive-year {
