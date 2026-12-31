@@ -1472,6 +1472,398 @@ section:focus {
 }
 
 /* --------------------------------------------------------------------------
+   Tree adoption (2027 사과나무 분양 사전 예약)
+   -------------------------------------------------------------------------- */
+
+.adopt {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 62% 78% at 100% 0%, rgba(200, 62, 55, 0.13), transparent 68%),
+    radial-gradient(ellipse 54% 72% at 0% 100%, rgba(150, 101, 35, 0.15), transparent 72%),
+    var(--ivory-soft);
+}
+
+.adopt::before {
+  content: "";
+  position: absolute;
+  top: 88px;
+  right: -108px;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(150, 101, 35, 0.24);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.adopt .container {
+  position: relative;
+}
+
+.adopt__head {
+  margin-bottom: 42px;
+}
+
+.adopt__title-sub {
+  display: inline-block;
+  color: var(--apple-dark);
+  font-family: var(--sans);
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  vertical-align: 0.18em;
+}
+
+.adopt__intro {
+  max-width: 460px;
+  padding-left: 22px;
+  border-left: 2px solid rgba(200, 62, 55, 0.38);
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+.adopt__intro strong {
+  color: var(--pine);
+  font-weight: 700;
+}
+
+.adopt__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid rgba(200, 62, 55, 0.18);
+  border-radius: 28px;
+  box-shadow: 0 36px 68px -42px rgba(30, 58, 47, 0.46);
+}
+
+.adopt__gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  min-height: 560px;
+  padding: 12px;
+  background: var(--ivory-deep);
+}
+
+.adopt-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ivory-deep);
+}
+
+.adopt-photo--spring {
+  grid-row: 1 / 3;
+}
+
+.adopt-photo--summer {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.adopt-photo--autumn {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.adopt-photo picture,
+.adopt-photo img {
+  width: 100%;
+  height: 100%;
+}
+
+.adopt-photo img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.adopt-photo:hover img {
+  transform: scale(1.035);
+}
+
+.adopt-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 30, 23, 0.72) 0%, rgba(13, 30, 23, 0) 48%);
+  pointer-events: none;
+}
+
+.adopt-photo figcaption {
+  position: absolute;
+  left: 16px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.adopt-photo figcaption span {
+  color: #F6D7A8;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.adopt__seal {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(30, 58, 47, 0.93);
+  color: var(--ivory);
+  border: 1px solid rgba(246, 215, 168, 0.55);
+  border-radius: 16px;
+  box-shadow: 0 16px 30px -18px rgba(13, 30, 23, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.adopt__seal strong {
+  padding-right: 10px;
+  border-right: 1px solid rgba(250, 247, 242, 0.28);
+  color: #F6D7A8;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.adopt__seal span {
+  color: rgba(250, 247, 242, 0.9);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.adopt__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 42px 36px;
+}
+
+.adopt__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.adopt__label {
+  margin-bottom: 6px;
+  color: var(--apple-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.adopt__price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--pine);
+  font-family: var(--serif);
+  line-height: 1;
+}
+
+.adopt__price strong {
+  font-size: clamp(2.35rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.adopt__price span {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.adopt__limit {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--pine);
+  color: var(--ivory);
+  text-align: center;
+}
+
+.adopt__limit strong {
+  display: block;
+  color: #F6D7A8;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.adopt__limit span {
+  display: block;
+  margin-top: 3px;
+  color: rgba(250, 247, 242, 0.84);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.adopt__facts {
+  margin: 0;
+}
+
+.adopt__facts > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px dashed rgba(30, 58, 47, 0.18);
+}
+
+.adopt__facts dt {
+  padding-top: 2px;
+  color: var(--apple-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+}
+
+.adopt__facts dd {
+  margin: 0;
+  word-break: keep-all;
+}
+
+.adopt__facts dd strong {
+  display: block;
+  color: var(--pine);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.adopt__facts dd span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.68;
+}
+
+.adopt__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 14px;
+}
+
+.adopt__actions .btn {
+  min-height: 48px;
+  padding: 13px 20px;
+  font-size: 0.92rem;
+}
+
+.adopt__actions .btn--primary {
+  flex: 1 1 100%;
+  padding: 16px 24px;
+  font-size: 1rem;
+}
+
+.adopt__actions .btn--outline {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.adopt__actions .btn .icon {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.adopt__note {
+  padding-left: 14px;
+  border-left: 2px solid rgba(150, 101, 35, 0.48);
+  color: var(--muted);
+  font-size: 0.81rem;
+  line-height: 1.65;
+}
+
+.adopt__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.adopt__steps li {
+  position: relative;
+  padding: 24px 26px 22px;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px solid rgba(30, 58, 47, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 16px 30px -28px rgba(30, 58, 47, 0.42);
+}
+
+.adopt__steps li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  width: 36px;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: var(--apple);
+}
+
+.adopt__step-period {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #F1DFBE;
+  color: #704611;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.adopt__steps strong {
+  display: block;
+  margin: 12px 0 6px;
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.adopt__steps p {
+  color: var(--muted);
+  font-size: 0.87rem;
+  line-height: 1.72;
+}
+
+/* --------------------------------------------------------------------------
    Places (포천 가볼 만한 곳)
    -------------------------------------------------------------------------- */
 
@@ -3321,7 +3713,11 @@ section:focus {
   }
 
   .nav__list {
-    gap: 22px;
+    gap: 16px;
+  }
+
+  .nav__list a {
+    font-size: 0.88rem;
   }
 
   .split--quote,
@@ -3382,6 +3778,28 @@ section:focus {
 
   .health-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adopt__gallery {
+    min-height: 520px;
+  }
+
+  .adopt__panel {
+    padding: 36px 32px 32px;
+  }
+
+  .adopt__steps li {
+    padding: 22px 20px 20px;
+  }
+
+  .adopt__steps li::before {
+    left: 20px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .header-cta {
+    display: none;
   }
 }
 
@@ -3630,6 +4048,23 @@ section:focus {
   .footer__brand {
     grid-column: 1 / -1;
   }
+
+  .adopt__card {
+    grid-template-columns: 1fr;
+  }
+
+  .adopt__gallery {
+    min-height: 0;
+    aspect-ratio: 16 / 8.6;
+  }
+
+  .adopt__panel {
+    padding: 34px 30px 32px;
+  }
+
+  .adopt__intro {
+    padding-left: 18px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -3712,6 +4147,82 @@ section:focus {
 
   .section {
     padding: 76px 0;
+  }
+
+  .adopt__head {
+    margin-bottom: 30px;
+  }
+
+  .adopt__intro {
+    padding-left: 16px;
+    font-size: 0.96rem;
+  }
+
+  .adopt__card {
+    border-radius: 22px;
+  }
+
+  .adopt__gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.15fr 1fr;
+    gap: 8px;
+    height: clamp(300px, 90vw, 350px);
+    aspect-ratio: auto;
+    padding: 10px;
+  }
+
+  .adopt-photo--spring {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .adopt-photo--summer {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .adopt-photo--autumn {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .adopt__seal {
+    top: 18px;
+    left: 18px;
+    padding: 10px 13px;
+  }
+
+  .adopt__seal strong {
+    font-size: 1.3rem;
+  }
+
+  .adopt-photo figcaption {
+    left: 12px;
+    right: 10px;
+    bottom: 11px;
+    font-size: 0.74rem;
+  }
+
+  .adopt-photo figcaption span {
+    font-size: 0.9rem;
+  }
+
+  .adopt__panel {
+    padding: 28px 22px 26px;
+  }
+
+  .adopt__steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .adopt__steps li {
+    padding: 20px 20px 18px;
+  }
+
+  .adopt__steps li::before {
+    left: 20px;
   }
 
   .hero {
@@ -4144,6 +4655,51 @@ section:focus {
 
   .health-stats__value {
     font-size: 1.45rem;
+  }
+
+  .adopt__title-sub {
+    font-size: 0.52em;
+  }
+
+  .adopt__panel {
+    padding: 26px 18px 24px;
+  }
+
+  .adopt__price strong {
+    font-size: 2.15rem;
+  }
+
+  .adopt__limit {
+    padding: 8px 11px;
+    border-radius: 12px;
+  }
+
+  .adopt__limit strong {
+    font-size: 0.94rem;
+  }
+
+  .adopt__limit span {
+    font-size: 0.68rem;
+  }
+
+  .adopt__facts > div {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 10px;
+    padding: 13px 0;
+  }
+
+  .adopt__facts dd strong {
+    font-size: 0.92rem;
+  }
+
+  .adopt__facts dd span {
+    font-size: 0.83rem;
+  }
+
+  .adopt__actions .btn--outline {
+    padding-right: 12px;
+    padding-left: 12px;
+    font-size: 0.86rem;
   }
 }
 
